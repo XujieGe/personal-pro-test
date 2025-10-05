@@ -9,45 +9,36 @@
             height: 500px;
         }
     </style>
+    <!-- 使用百度地图 2.0 SDK，兼容本地和线上 -->
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=2.0&ak=kZyLx9pE2buNHOuq3bFNHDfXuFkxyaPJ"></script>
 </head>
 <body>
     <h1>百度地图标记点测试</h1>
     <div id="mapContainer"></div>
 
     <script>
-        // 动态加载百度地图 SDK
-        function loadBMapScript(callback) {
-            var script = document.createElement('script');
-            script.src = "https://api.map.baidu.com/api?v=3.0&ak=kZyLx9pE2buNHOuq3bFNHDfXuFkxyaPJ";
-            script.onload = callback; // 加载完成后执行初始化
-            script.onerror = function() {
-                console.error("百度地图 SDK 加载失败！");
-            };
-            document.head.appendChild(script);
-        }
-
         // 初始化地图
         function initMap() {
-            if (!window.BMapGL) {
-                console.error("BMapGL 未定义，尝试重新加载 SDK");
-                return;
-            }
-
-            var map = new BMapGL.Map("mapContainer");
-            var point = new BMapGL.Point(116.397428, 39.90923); // 北京天安门
+            // 创建地图实例
+            var map = new BMap.Map("mapContainer");
+            var point = new BMap.Point(116.397428, 39.90923); // 北京天安门经纬度
             map.centerAndZoom(point, 13);
 
-            var marker = new BMapGL.Marker(point);
+            // 添加标记
+            var marker = new BMap.Marker(point);
             map.addOverlay(marker);
 
-            var infoWindow = new BMapGL.InfoWindow("<h3>天安门</h3><p>北京著名景点</p>");
+            // 创建信息窗口
+            var infoWindow = new BMap.InfoWindow("<h3>天安门</h3><p>北京著名景点</p>");
+
+            // 点击标记显示信息窗口
             marker.addEventListener("click", function() {
                 map.openInfoWindow(infoWindow, point);
             });
         }
 
-        // 加载 SDK 并初始化地图
-        loadBMapScript(initMap);
+        // 等 SDK 加载完成后初始化地图
+        window.onload = initMap;
     </script>
 </body>
 </html>
